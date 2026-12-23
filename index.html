@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AVENGERS DOOMSDAY // WEBSITES IN 2027 HUD ARCHIVE</title>
+  <style>
+    :root {
+      --bg-obsidian: #060807;
+      --bg-charcoal: #0C120F;
+      --bg-panel: #0A100D;
+      --emerald-glow: #18E07A;
+      --emerald-deep: #0B6B3A;
+      --ivory: #EEF3F0;
+      --ivory-muted: rgba(238, 243, 240, 0.72);
+      --hud-line: rgba(238, 243, 240, 0.16);
+      --hud-line-strong: rgba(24, 224, 122, 0.48);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-display {
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      letter-spacing: -0.02em;
+      line-height: 0.96;
+    }
+
+    .hud-frame {
+      position: fixed;
+      inset: calc(8px + var(--safe-top)) 8px calc(8px + var(--safe-bottom)) 8px;
+      border: 1px solid var(--hud-line);
+      pointer-events: none;
+      z-index: 40;
+    }
+    .hud-frame::before, .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--emerald-glow);
+      opacity: 0.8;
+    }
+    .hud-frame::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+    .hud-frame::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    .hud-header {
+      position: fixed;
+      top: calc(8px + var(--safe-top));
+      left: 8px;
+      right: 8px;
+      height: 52px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      background: rgba(6, 8, 7, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hud-line);
+      z-index: 50;
+    }
+    .hud-sector {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--emerald-glow);
+      white-space: nowrap;
+    }
+    .hud-center {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--ivory-muted);
+      text-transform: uppercase;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: rgba(12, 18, 15, 0.92);
+      border: 1px solid var(--hud-line);
+      cursor: pointer;
+      transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+      white-space: nowrap;
+    }
+    .hud-pill:hover, .hud-pill[aria-pressed="true"] {
+      border-color: var(--emerald-glow);
+      color: var(--emerald-glow);
+      box-shadow: 0 0 14px rgba(24, 224, 122, 0.2);
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(238, 243, 240, 0.35);
+    }
+    .hud-pill[aria-pressed="true"] .status-dot {
+      background: var(--emerald-glow);
+      box-shadow: 0 0 8px var(--emerald-glow);
+    }
+    .hud-scroll-pct {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--ivory-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .rail-left, .rail-right {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .rail-left { left: 16px; }
+    .rail-right { right: 16px; }
+    @media (min-width: 768px) {
+      .rail-left, .rail-right { display: flex; }
+    }
+    .audio-tick {
+      width: 10px;
+      height: 2px;
+      background: rgba(238, 243, 240, 0.22);
+      transition: background 180ms ease, width 180ms ease;
+    }
+    .audio-tick.is-active {
+      width: 16px;
+      background: var(--emerald-glow);
+      box-shadow: 0 0 8px rgba(24, 224, 122, 0.55);
+    }
+    .chapter-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 1px solid rgba(238, 243, 240, 0.35);
+      background: transparent;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+    .chapter-dot.is-current {
+      background: var(--emerald-glow);
+      border-color: var(--emerald-glow);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px var(--emerald-glow);
+    }
+
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(28px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
+      background: radial-gradient(circle at 50% 45%, rgba(11, 107, 58, 0.28), rgba(6, 8, 7, 0.98) 70%);
+      transition: opacity 700ms ease, visibility 700ms ease;
+    }
+    .intro-overlay.is-dissolving { pointer-events: none; }
+    .intro-overlay.is-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #smoke-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    .intro-telemetry {
+      position: relative;
+      z-index: 2;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--ivory-muted);
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .intro-card {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      width: 100%;
+      padding: 36px 24px;
+      text-align: center;
+      background: rgba(12, 18, 15, 0.78);
+      border: 1px solid var(--hud-line-strong);
+      backdrop-filter: blur(8px);
+      transition: transform 650ms ease, opacity 650ms ease, filter 650ms ease;
+    }
+    .intro-overlay.is-dissolving .intro-card {
+      opacity: 0;
+      transform: scale(1.06);
+      filter: blur(10px);
+    }
+    .intro-kicker {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--emerald-glow);
+      margin-bottom: 14px;
+    }
+    .intro-title {
+      margin: 0;
+      font-size: clamp(2.5rem, 8vw, 5.1rem);
+      color: var(--ivory);
+      text-shadow: 0 0 36px rgba(24, 224, 122, 0.28);
+    }
+    .intro-sub {
+      margin: 16px auto 26px;
+      max-width: 48ch;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--ivory-muted);
+    }
+    .intro-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-enter {
+      height: 44px;
+      padding: 0 30px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--bg-obsidian);
+      background: var(--emerald-glow);
+      border: 1px solid var(--emerald-glow);
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(24, 224, 122, 0.35);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .btn-enter:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 36px rgba(24, 224, 122, 0.6);
+    }
+
+    .emblem-reveal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-obsidian);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 420ms ease, visibility 420ms ease;
+    }
+    .emblem-reveal.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .emblem-box {
+      padding: 14px 26px;
+      border: 1px solid var(--emerald-glow);
+      background: linear-gradient(90deg, rgba(11, 107, 58, 0.38), rgba(24, 224, 122, 0.16), rgba(11, 107, 58, 0.38));
+      font-size: clamp(1.1rem, 3.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: var(--ivory);
+      text-shadow: 0 0 22px rgba(24, 224, 122, 0.7);
+    }
+
+    main {
+      position: relative;
+      padding-top: calc(52px + var(--safe-top));
+    }
+    .chapter {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border-bottom: 1px solid var(--hud-line);
+    }
+    .chapter--hero {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .chapter-media-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg-charcoal);
+    }
+    .chapter-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      transform: scale(1.06) translate3d(0, var(--parallax-y, 0px), 0);
+      transition: transform 220ms ease-out;
+      will-change: transform;
+    }
+    .chapter.is-visible .chapter-media {
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1.03) translate3d(0, var(--parallax-y, 0px), 0); }
+      100% { transform: scale(1.11) translate3d(0, var(--parallax-y, 0px), 0); }
+    }
+    .chapter-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 8, 7, 0.62) 0%, rgba(6, 8, 7, 0.16) 45%, rgba(6, 8, 7, 0.92) 100%),
+        radial-gradient(circle at 60% 35%, rgba(24, 224, 122, 0.14), transparent 62%);
+      pointer-events: none;
+    }
+    .chapter-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    .chapter-tag {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--emerald-glow);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .chapter-title {
+      margin: 0 0 14px;
+      font-size: clamp(2.5rem, 7.2vw, 5.6rem);
+      color: var(--ivory);
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+    .chapter.is-visible .chapter-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .chapter-copy {
+      max-width: 54ch;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ivory-muted);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 750ms ease 120ms, transform 750ms ease 120ms;
+    }
+    .chapter--hero .chapter-copy {
+      margin: 0 auto;
+    }
+    .chapter.is-visible .chapter-copy {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .scroll-cue {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 8px 16px;
+      border: 1px solid var(--hud-line-strong);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--emerald-glow);
+      background: rgba(6, 8, 7, 0.7);
+    }
+
+    .reticle-overlay {
+      position: absolute;
+      inset: 14% 8%;
+      border: 1px dashed rgba(24, 224, 122, 0.3);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      max-width: 780px;
+    }
+    .telemetry-card {
+      padding: 12px 14px;
+      background: rgba(6, 8, 7, 0.84);
+      border: 1px solid var(--hud-line);
+    }
+    .telemetry-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--emerald-glow);
+    }
+    .telemetry-bar {
+      margin-top: 8px;
+      height: 4px;
+      background: rgba(238, 243, 240, 0.14);
+      overflow: hidden;
+    }
+    .telemetry-bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--emerald-glow);
+      box-shadow: 0 0 10px var(--emerald-glow);
+      transition: width 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chapter.is-visible .telemetry-bar > span {
+      width: var(--fill, 80%);
+    }
+
+    .emerald-beams {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(24, 224, 122, 0.09) 4%,
+        transparent 9%,
+        transparent 24%
+      );
+      mix-blend-mode: screen;
+      opacity: 0.72;
+    }
+
+    .split-kinetic {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .split-left {
+      transform: translateX(calc((var(--split-p, 0) - 1) * 48px));
+      transition: transform 140ms linear;
+    }
+    .split-right {
+      transform: translateX(calc((1 - var(--split-p, 0)) * 48px));
+      transition: transform 140ms linear;
+    }
+    .visor-pulse {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: min(360px, 72vw);
+      height: 70px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(24, 224, 122, 0.38), transparent 72%);
+      filter: blur(14px);
+      z-index: 1;
+      pointer-events: none;
+      animation: visorPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes visorPulse {
+      0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.95); }
+      50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    .dossier-section {
+      background: var(--bg-obsidian);
+      padding: 84px 24px 108px;
+    }
+    .dossier-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .dossier-card {
+      text-align: left;
+      padding: 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--hud-line);
+      color: var(--ivory);
+      cursor: pointer;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .dossier-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--emerald-glow);
+      box-shadow: 0 0 24px rgba(24, 224, 122, 0.18);
+    }
+    .dossier-thumb {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-charcoal);
+      border-bottom: 1px solid var(--hud-line);
+    }
+    .dossier-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dossier-body { padding: 16px; }
+    .dossier-code {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--emerald-glow);
+    }
+    .dossier-name {
+      margin: 6px 0;
+      font-size: 1.55rem;
+    }
+    .dossier-summary {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ivory-muted);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(6, 8, 7, 0.72);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 220ms ease, visibility 220ms ease;
+    }
+    .drawer-backdrop.is-open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      z-index: 80;
+      background: var(--bg-charcoal);
+      border-left: 1px solid var(--hud-line-strong);
+      padding: 24px 20px calc(24px + var(--safe-bottom));
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.is-open { transform: translateX(0); }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hud-line);
+    }
+    .drawer-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 6px 10px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--emerald-glow);
+      border: 1px solid var(--hud-line-strong);
+      background: rgba(24, 224, 122, 0.06);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chapter.is-visible .chapter-media, .visor-pulse { animation: none !important; }
+      .chapter-title, .chapter-copy, .telemetry-bar > span, .split-left, .split-right {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-frame" aria-hidden="true"></div>
+
+  <header class="hud-header" role="banner">
+    <div id="hud-sector" class="hud-sector">00 // ROOT</div>
+    <div class="hud-center">AVENGERS DOOMSDAY // 2027</div>
+    <div class="hud-controls">
+      <span id="scroll-pct" class="hud-scroll-pct">000%</span>
+      <button type="button" id="hud-drone-btn" class="hud-pill" aria-pressed="false" title="Toggle ambient drone">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>DRONE: OFF</span>
+      </button>
+      <button type="button" id="open-drawer-btn" class="hud-pill" aria-haspopup="dialog" aria-controls="dossier-drawer">
+        DOSSIER
+      </button>
+    </div>
+  </header>
+
+  <aside class="rail-left" aria-hidden="true">
+    <span class="audio-tick"></span>
+    <span class="audio-tick"></span>
+    <span class="audio-tick"></span>
+    <span class="audio-tick"></span>
+    <span class="audio-tick"></span>
+    <span class="audio-tick"></span>
+  </aside>
+
+  <nav class="rail-right" aria-label="Chapter progress">
+    <button type="button" class="chapter-dot is-current" data-target="#hero" aria-label="Chapter 0 Hero"></button>
+    <button type="button" class="chapter-dot" data-target="#ch-1" aria-label="Chapter I Visage"></button>
+    <button type="button" class="chapter-dot" data-target="#ch-2" aria-label="Chapter II Metallurgy"></button>
+    <button type="button" class="chapter-dot" data-target="#ch-3" aria-label="Chapter III Throne"></button>
+    <button type="button" class="chapter-dot" data-target="#ch-4" aria-label="Chapter IV Optics"></button>
+    <button type="button" class="chapter-dot" data-target="#ch-5" aria-label="Chapter V Dossier"></button>
+  </nav>
+
+  <section id="intro-overlay" class="intro-overlay" aria-label="Archive entry screen">
+    <canvas id="smoke-canvas" aria-hidden="true"></canvas>
+    <div class="intro-telemetry">SYS.READY // 45.88° N, 24.14° E // ROOT ARCHIVE 2027</div>
+
+    <div class="intro-card">
+      <div class="intro-kicker">WEBSITES IN 2027 // HUD ARCHIVE</div>
+      <h1 class="intro-title font-serif-display">AVENGERS DOOMSDAY</h1>
+      <p class="intro-sub">
+        Sovereign emerald telemetry showcase engineered for GitHub Pages root hosting. Zero external runtime blockers.
+      </p>
+      <div class="intro-actions">
+        <button type="button" id="enter-btn" class="btn-enter">ENTER</button>
+        <button type="button" id="skip-intro-btn" class="hud-pill">SKIP INTRO</button>
+      </div>
+    </div>
+
+    <div class="intro-telemetry">AUDIO: STANDBY (MUTED UNTIL USER TAP) // FALLBACK PLATES ARMED</div>
+  </section>
+
+  <div id="emblem-reveal" class="emblem-reveal" aria-hidden="true">
+    <div class="emblem-box">MARVEL STUDIOS</div>
+  </div>
+
+  <main>
+    <section id="hero" class="chapter chapter--hero is-visible" data-sector="00 // ROOT" data-parallax="0.12">
+      <div class="chapter-media-wrap">
+        <img
+          class="chapter-media"
+          src="hero-doom.jpg"
+          alt="Avengers Doomsday emerald arrival plate"
+          onerror="hudFallbackImage(this, 'hero-doom.jpg', 'hero')"
+        />
+      </div>
+      <div class="chapter-scrim"></div>
+      <div class="chapter-content">
+        <div class="chapter-tag">45.88° N, 24.14° E // ROOT ARCHIVE 2027</div>
+        <h2 class="chapter-title font-serif-display">DOOMSDAY</h2>
+        <p class="chapter-copy">Scroll through the sovereign Latverian telemetry index. Root-hosted visual plates resolve automatically once uploaded.</p>
+        <span class="scroll-cue">SCROLL TO DESCEND ↓</span>
+      </div>
+    </section>
+
+    <section id="ch-1" class="chapter" data-sector="01 // VISAGE" data-parallax="0.14">
+      <div class="chapter-media-wrap">
+        <img
+          class="chapter-media"
+          src="doom-face.jpg"
+          alt="The face he chose — sovereign visor portrait"
+          onerror="hudFallbackImage(this, 'doom-face.jpg', 'visage')"
+        />
+      </div>
+      <div class="chapter-scrim"></div>
+      <div class="chapter-content">
+        <div class="chapter-tag">01 // VISAGE</div>
+        <h2 class="chapter-title font-serif-display">THE FACE HE CHOSE</h2>
+        <p class="chapter-copy">Forged not to conceal a man, but to broadcast inevitability. Every contour holds discipline above ornament.</p>
+      </div>
+    </section>
+
+    <section id="ch-2" class="chapter" data-sector="02 // METALLURGY" data-parallax="0.16">
+      <div class="chapter-media-wrap">
+        <img
+          class="chapter-media"
+          src="mask-closeup.jpg"
+          alt="Doctor Doom macro metallurgy closeup"
+          onerror="hudFallbackImage(this, 'mask-closeup.jpg', 'metallurgy')"
+        />
+      </div>
+      <div class="reticle-overlay" aria-hidden="true"></div>
+      <div class="chapter-scrim"></div>
+      <div class="chapter-content">
+        <div class="chapter-tag">02 // METALLURGY</div>
+        <h2 class="chapter-title font-serif-display">DOCTOR DOOM</h2>
+        <p class="chapter-copy">High-density alloy seams calibrated for arc-flash deflection and arcane containment.</p>
+        <div class="telemetry-grid">
+          <div class="telemetry-card" style="--fill: 95%;">
+            <div class="telemetry-label">LAT-9X // TITAN-EMERALD</div>
+            <div class="telemetry-bar"><span></span></div>
+          </div>
+          <div class="telemetry-card" style="--fill: 89%;">
+            <div class="telemetry-label">MULTI-SPECTRUM HUD</div>
+            <div class="telemetry-bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-3" class="chapter" data-sector="03 // THRONE" data-parallax="0.14">
+      <div class="chapter-media-wrap">
+        <img
+          class="chapter-media"
+          src="throne-hall.jpg"
+          alt="Latveria throne hall with emerald light beams"
+          onerror="hudFallbackImage(this, 'throne-hall.jpg', 'throne')"
+        />
+      </div>
+      <div class="emerald-beams" aria-hidden="true"></div>
+      <div class="chapter-scrim"></div>
+      <div class="chapter-content">
+        <div class="chapter-tag">03 // THRONE</div>
+        <h2 class="chapter-title font-serif-display">A NATION OF ONE WILL</h2>
+        <p class="chapter-copy">Stone vaults, emerald columns, and an unbroken chain of command across the Carpathian ridge.</p>
+      </div>
+    </section>
+
+    <section id="ch-4" class="chapter" data-sector="04 // OPTICS" data-parallax="0.12" style="--split-p: 0;">
+      <div class="chapter-media-wrap">
+        <img
+          class="chapter-media"
+          src="mask-front.jpg"
+          alt="Symmetrical front mask optics"
+          onerror="hudFallbackImage(this, 'mask-front.jpg', 'optics')"
+        />
+      </div>
+      <div class="visor-pulse" aria-hidden="true"></div>
+      <div class="chapter-scrim"></div>
+      <div class="chapter-content">
+        <div class="chapter-tag">04 // OPTICS</div>
+        <h2 class="chapter-title font-serif-display split-kinetic">
+          <span class="split-left">DOOM</span>
+          <span class="split-right">SEES ALL</span>
+        </h2>
+        <p class="chapter-copy">Symmetry is surveillance. Every vector, every timeline, every fracture logged in emerald.</p>
+      </div>
+    </section>
+
+    <section id="ch-5" class="dossier-section" data-sector="05 // DOSSIER">
+      <div class="dossier-inner">
+        <div class="chapter-tag">05 // DOSSIER</div>
+        <h2 class="font-serif-display" style="margin:0;font-size:clamp(2.1rem,5.2vw,4rem);text-transform:uppercase;">FOUR THINGS LATVERIA WILL TELL YOU</h2>
+        <div class="dossier-grid">
+          <button type="button" class="dossier-card" data-dossier="0">
+            <div class="dossier-thumb">
+              <img src="dossier-01.jpg" alt="Dossier 01 — The Visage" onerror="hudFallbackImage(this, 'dossier-01.jpg', 'visage')" />
+            </div>
+            <div class="dossier-body">
+              <div class="dossier-code">RECORD 01 // VISAGE</div>
+              <h3 class="dossier-name font-serif-display">The Visage</h3>
+              <p class="dossier-summary">Inspect sovereign mask geometry and civic doctrine.</p>
+            </div>
+          </button>
+
+          <button type="button" class="dossier-card" data-dossier="1">
+            <div class="dossier-thumb">
+              <img src="dossier-02.jpg" alt="Dossier 02 — Metallurgy" onerror="hudFallbackImage(this, 'dossier-02.jpg', 'metallurgy')" />
+            </div>
+            <div class="dossier-body">
+              <div class="dossier-code">RECORD 02 // METALLURGY</div>
+              <h3 class="dossier-name font-serif-display">Metallurgy</h3>
+              <p class="dossier-summary">Inspect LAT-9X alloy harmonics and thermal yield.</p>
+            </div>
+          </button>
+
+          <button type="button" class="dossier-card" data-dossier="2">
+            <div class="dossier-thumb">
+              <img src="dossier-03.jpg" alt="Dossier 03 — Throne" onerror="hudFallbackImage(this, 'dossier-03.jpg', 'throne')" />
+            </div>
+            <div class="dossier-body">
+              <div class="dossier-code">RECORD 03 // THRONE</div>
+              <h3 class="dossier-name font-serif-display">Throne</h3>
+              <p class="dossier-summary">Inspect acoustic halls and emerald power conduits.</p>
+            </div>
+          </button>
+
+          <button type="button" class="dossier-card" data-dossier="3">
+            <div class="dossier-thumb">
+              <img src="dossier-04.jpg" alt="Dossier 04 — Optics" onerror="hudFallbackImage(this, 'dossier-04.jpg', 'optics')" />
+            </div>
+            <div class="dossier-body">
+              <div class="dossier-code">RECORD 04 // OPTICS</div>
+              <h3 class="dossier-name font-serif-display">Optics</h3>
+              <p class="dossier-summary">Inspect dual-visor sensor arrays and timeline locks.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="dossier-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-code" class="dossier-code">ARCHIVE DOSSIER</div>
+        <h2 id="drawer-title" class="font-serif-display" style="margin:2px 0 0;font-size:1.85rem;">Latveria Index</h2>
+      </div>
+      <button type="button" id="close-drawer-btn" class="hud-pill">CLOSE [ESC]</button>
+    </div>
+
+    <div id="root-asset-status" class="drawer-status-pill">
+      <span class="status-dot" style="background:var(--emerald-glow);" aria-hidden="true"></span>
+      <span>ROOT ASSETS: CHECKING...</span>
+    </div>
+
+    <p id="drawer-body" style="margin-top:16px;font-size:13px;line-height:1.75;color:var(--ivory-muted);">
+      Select any card from Chapter V to inspect its classified telemetry notes, or replay the smoke dissolve intro sequence.
+    </p>
+
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--hud-line);display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" id="replay-intro-btn" class="hud-pill">REPLAY INTRO</button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const ROOT_IMAGES = [
+        'hero-doom.jpg',
+        'doom-face.jpg',
+        'mask-closeup.jpg',
+        'throne-hall.jpg',
+        'mask-front.jpg',
+        'dossier-01.jpg',
+        'dossier-02.jpg',
+        'dossier-03.jpg',
+        'dossier-04.jpg'
+      ];
+
+      window.hudFallbackImage = function (img, filename, motif) {
+        if (!img || img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+
+        const motifs = {
+          hero:
+            '<circle cx="640" cy="360" r="190" fill="none" stroke="rgba(24,224,122,0.22)" stroke-width="2"/>' +
+            '<circle cx="640" cy="360" r="120" fill="none" stroke="rgba(24,224,122,0.4)" stroke-dasharray="10 8"/>',
+          visage:
+            '<path d="M540 200 L740 200 L780 340 L640 520 L500 340 Z" fill="rgba(24,224,122,0.06)" stroke="rgba(24,224,122,0.45)" stroke-width="2"/>',
+          metallurgy:
+            '<rect x="440" y="210" width="400" height="300" fill="none" stroke="rgba(24,224,122,0.35)" stroke-width="2" stroke-dasharray="12 6"/>' +
+            '<line x1="440" y1="360" x2="840" y2="360" stroke="rgba(24,224,122,0.35)"/>',
+          throne:
+            '<rect x="260" y="80" width="60" height="560" fill="rgba(24,224,122,0.08)"/>' +
+            '<rect x="610" y="80" width="60" height="560" fill="rgba(24,224,122,0.12)"/>' +
+            '<rect x="960" y="80" width="60" height="560" fill="rgba(24,224,122,0.08)"/>',
+          optics:
+            '<ellipse cx="560" cy="360" rx="58" ry="20" fill="rgba(24,224,122,0.22)" stroke="#18E07A" stroke-width="2"/>' +
+            '<ellipse cx="720" cy="360" rx="58" ry="20" fill="rgba(24,224,122,0.22)" stroke="#18E07A" stroke-width="2"/>'
+        };
+
+        const graphic = motifs[motif] || motifs.hero;
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">' +
+          '<rect width="1280" height="720" fill="#0C120F"/>' +
+          '<rect x="28" y="28" width="1224" height="664" fill="none" stroke="rgba(24,224,122,0.3)" stroke-width="2"/>' +
+          graphic +
+          '<text x="640" y="610" text-anchor="middle" fill="#18E07A" font-family="monospace" font-size="20" letter-spacing="5">HUD FALLBACK // ' + (motif || 'PLATE').toUpperCase() + '</text>' +
+          '<text x="640" y="648" text-anchor="middle" fill="#EEF3F0" font-family="monospace" font-size="26" font-weight="700">ROOT: ' + filename + '</text>' +
+          '</svg>';
+
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      };
+
+      const statusEl = document.getElementById('root-asset-status');
+      let liveCount = 0;
+      ROOT_IMAGES.forEach((name) => {
+        const probe = new Image();
+        probe.onload = () => {
+          liveCount += 1;
+          updateAssetBadge();
+        };
+        probe.onerror = () => updateAssetBadge();
+        probe.src = name + '?v=' + Date.now();
+      });
+      function updateAssetBadge() {
+        if (!statusEl) return;
+        statusEl.lastElementChild.textContent =
+          'ROOT ASSETS: ' + liveCount + '/' + ROOT_IMAGES.length + ' .JPG LIVE';
+      }
+
+      const smokeCanvas = document.getElementById('smoke-canvas');
+      const sctx = smokeCanvas ? smokeCanvas.getContext('2d') : null;
+      const puffs = Array.from({ length: 24 }, (_, i) => ({
+        x: (i * 113) % 1280,
+        y: (i * 71) % 720,
+        r: 95 + (i % 5) * 34,
+        vx: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 4) * 0.08),
+        vy: -0.22 - (i % 3) * 0.08
+      }));
+      let smokeSpeed = 1;
+
+      function resizeSmoke() {
+        if (!smokeCanvas) return;
+        smokeCanvas.width = window.innerWidth;
+        smokeCanvas.height = window.innerHeight;
+      }
+      resizeSmoke();
+      window.addEventListener('resize', resizeSmoke, { passive: true });
+
+      function animateSmoke() {
+        if (!sctx || !smokeCanvas) return;
+        sctx.clearRect(0, 0, smokeCanvas.width, smokeCanvas.height);
+        puffs.forEach((p) => {
+          p.x += p.vx * smokeSpeed;
+          p.y += p.vy * smokeSpeed;
+          if (p.y < -p.r) p.y = smokeCanvas.height + p.r;
+          if (p.x < -p.r) p.x = smokeCanvas.width + p.r;
+          if (p.x > smokeCanvas.width + p.r) p.x = -p.r;
+          const g = sctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, p.r);
+          g.addColorStop(0, 'rgba(24, 224, 122, 0.16)');
+          g.addColorStop(0.55, 'rgba(11, 107, 58, 0.08)');
+          g.addColorStop(1, 'rgba(6, 8, 7, 0)');
+          sctx.fillStyle = g;
+          sctx.beginPath();
+          sctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          sctx.fill();
+        });
+        requestAnimationFrame(animateSmoke);
+      }
+      animateSmoke();
+
+      const introEl = document.getElementById('intro-overlay');
+      const emblemEl = document.getElementById('emblem-reveal');
+      document.getElementById('enter-btn')?.addEventListener('click', () => {
+        smokeSpeed = 4.4;
+        introEl?.classList.add('is-dissolving');
+        setTimeout(() => {
+          introEl?.classList.add('is-dismissed');
+          emblemEl?.classList.add('is-active');
+        }, 520);
+        setTimeout(() => {
+          emblemEl?.classList.remove('is-active');
+          smokeSpeed = 1;
+        }, 1650);
+      });
+      document.getElementById('skip-intro-btn')?.addEventListener('click', () => {
+        introEl?.classList.add('is-dismissed');
+      });
+      document.getElementById('replay-intro-btn')?.addEventListener('click', () => {
+        closeDrawer();
+        smokeSpeed = 1;
+        introEl?.classList.remove('is-dismissed', 'is-dissolving');
+      });
+
+      let audioCtx = null;
+      let droneActive = false;
+      const audioTicks = Array.from(document.querySelectorAll('.audio-tick'));
+      function toggleDrone() {
+        const btn = document.getElementById('hud-drone-btn');
+        if (!droneActive) {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) {
+              audioCtx = new Ctx();
+              const osc = audioCtx.createOscillator();
+              const filter = audioCtx.createBiquadFilter();
+              const gain = audioCtx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.value = 55;
+              filter.type = 'lowpass';
+              filter.frequency.value = 145;
+              gain.gain.value = 0.04;
+              osc.connect(filter);
+              filter.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            droneActive = true;
+          } catch (_) {
+            droneActive = false;
+          }
+        } else {
+          if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+          droneActive = false;
+        }
+        btn?.setAttribute('aria-pressed', String(droneActive));
+        const label = btn?.querySelector('span:last-child');
+        if (label) label.textContent = droneActive ? 'DRONE: ON' : 'DRONE: OFF';
+        audioTicks.forEach((t, i) => t.classList.toggle('is-active', droneActive && i < 4));
+      }
+      document.getElementById('hud-drone-btn')?.addEventListener('click', toggleDrone);
+
+      const sectorEl = document.getElementById('hud-sector');
+      const sections = Array.from(document.querySelectorAll('[data-sector]'));
+      const dots = Array.from(document.querySelectorAll('.chapter-dot'));
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              const sec = entry.target.getAttribute('data-sector');
+              if (sec && sectorEl) sectorEl.textContent = sec;
+              const idx = sections.indexOf(entry.target);
+              dots.forEach((d, i) => d.classList.toggle('is-current', i === idx));
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+      sections.forEach((s) => io.observe(s));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          document.querySelector(dot.getAttribute('data-target'))?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      const pctEl = document.getElementById('scroll-pct');
+      const ch4 = document.getElementById('ch-4');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+
+      function onScrollFrame() {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.round(Math.min(1, Math.max(0, window.scrollY / max)) * 100);
+        if (pctEl) pctEl.textContent = String(pct).padStart(3, '0') + '%';
+
+        if (!reducedMotion) {
+          sections.forEach((s) => {
+            const rate = parseFloat(s.getAttribute('data-parallax') || '0');
+            if (!rate) return;
+            const rect = s.getBoundingClientRect();
+            const offset = Math.max(-40, Math.min(40, -rect.top * rate));
+            s.style.setProperty('--parallax-y', offset.toFixed(1) + 'px');
+          });
+          if (ch4) {
+            const r = ch4.getBoundingClientRect();
+            const p = Math.min(1, Math.max(0, 1 - r.top / Math.max(1, window.innerHeight * 0.85)));
+            ch4.style.setProperty('--split-p', p.toFixed(3));
+          }
+        }
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(onScrollFrame);
+          ticking = true;
+        }
+      }, { passive: true });
+      onScrollFrame();
+
+      const DOSSIERS = [
+        { code: 'RECORD 01 // VISAGE', title: 'The Visage', body: 'Forged to project absolute sovereignty. Mask symmetry remains invariant under extreme kinetic and thermal stress.' },
+        { code: 'RECORD 02 // METALLURGY', title: 'Metallurgy', body: 'LAT-9X titan-emerald alloy seams dampen arc-flash emissions while preserving internal multi-spectrum HUD conductivity.' },
+        { code: 'RECORD 03 // THRONE', title: 'Throne', body: 'Volumetric emerald conduits inside the Carpathian citadel stabilize acoustics and sovereign command relays.' },
+        { code: 'RECORD 04 // OPTICS', title: 'Optics', body: 'Dual-visor array locks multi-vector timelines in real time with zero perceptible latency.' }
+      ];
+      const drawer = document.getElementById('dossier-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawerCode = document.getElementById('drawer-code');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerBody = document.getElementById('drawer-body');
+
+      function openDrawer(i) {
+        if (typeof i === 'number' && DOSSIERS[i]) {
+          drawerCode.textContent = DOSSIERS[i].code;
+          drawerTitle.textContent = DOSSIERS[i].title;
+          drawerBody.textContent = DOSSIERS[i].body;
+        }
+        drawer?.classList.add('is-open');
+        backdrop?.classList.add('is-open');
+      }
+      function closeDrawer() {
+        drawer?.classList.remove('is-open');
+        backdrop?.classList.remove('is-open');
+      }
+      document.getElementById('open-drawer-btn')?.addEventListener('click', () => openDrawer());
+      document.getElementById('close-drawer-btn')?.addEventListener('click', closeDrawer);
+      backdrop?.addEventListener('click', closeDrawer);
+      document.querySelectorAll('.dossier-card').forEach((card) => {
+        card.addEventListener('click', () => openDrawer(Number(card.getAttribute('data-dossier'))));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer();
+      });
+    })();
+  </script>
+</body>
+</html>
